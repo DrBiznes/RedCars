@@ -4,6 +4,7 @@ import Footer from './Footer';
 import Map from "@/components/map/Map";
 import ControlPanel from "@/components/ui/ControlPanel";
 import ZoomControls from "@/components/ui/ZoomControls";
+import { useLocation, Outlet } from 'react-router-dom';
 
 
 // Update the window interface to match window.mapControls
@@ -22,7 +23,9 @@ declare global {
   }
 }
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+const Layout = ({ children }: { children?: React.ReactNode }) => {
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   const handleStartMarkerSelect = () => {
     if (window.mapControls) {
@@ -42,23 +45,33 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="flex flex-col h-[100dvh] bg-background text-foreground overflow-hidden font-['Josefin_Sans']">
-      <Header />
+      {isHomePage && <Header />}
 
       <div className="flex-1 relative overflow-hidden">
-        {/* Main content (map) always takes full width */}
-        <main className="w-full h-full">
+        {/* Main content (map) always takes full width and stays mounted */}
+        <div className="absolute inset-0 z-0">
           <Map />
-          {children}
-        </main>
+        </div>
 
-        {/* Control Panel */}
-        <ControlPanel
-          onStartMarkerSelect={handleStartMarkerSelect}
-          onEndMarkerSelect={handleEndMarkerSelect}
-        />
+        {/* Page Content Overlay */}
+        {/* If we are on the home page, children (like WelcomeModal) are rendered on top */}
+        {/* If we are on other pages, they are rendered here as well */}
+        <div className="relative z-10 w-full h-full pointer-events-none">
+          <div className="w-full h-full pointer-events-none [&>*]:pointer-events-auto">
+            {children || <Outlet />}
+          </div>
+        </div>
 
-        {/* Zoom Controls */}
-        <ZoomControls />
+        {/* Control Panel - Only show on Home Page */}
+        {isHomePage && (
+          <ControlPanel
+            onStartMarkerSelect={handleStartMarkerSelect}
+            onEndMarkerSelect={handleEndMarkerSelect}
+          />
+        )}
+
+        {/* Zoom Controls - Only show on Home Page */}
+        {isHomePage && <ZoomControls />}
       </div>
 
       <Footer />

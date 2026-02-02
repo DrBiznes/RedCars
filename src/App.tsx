@@ -18,16 +18,13 @@ function App() {
                 </div>
             }>
                 <Routes>
-                    <Route path="/" element={
-                        <Layout>
-                            <WelcomeModal />
-                            {/* Additional content that might overlay the map can go here */}
-                        </Layout>
-                    } />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/terms" element={<Terms />} />
-                    <Route path="/privacy" element={<Privacy />} />
-                    <Route path="*" element={<NotFound />} />
+                    <Route element={<Layout />}>
+                        <Route path="/" element={<WelcomeModal />} />
+                        <Route path="/about" element={<About />} />
+                        <Route path="/terms" element={<Terms />} />
+                        <Route path="/privacy" element={<Privacy />} />
+                        <Route path="*" element={<NotFound />} />
+                    </Route>
                 </Routes>
             </Suspense>
         </Router>

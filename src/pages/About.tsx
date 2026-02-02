@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const About = () => {
     return (
-        <div className="min-h-screen bg-background text-foreground font-['Josefin_Sans'] p-8 pt-24 overflow-y-auto">
+        <div className="h-full bg-background text-foreground font-['Josefin_Sans'] p-8 pt-24 overflow-y-auto">
             <div className="max-w-3xl mx-auto space-y-12 pb-20">
 
                 {/* Header */}
